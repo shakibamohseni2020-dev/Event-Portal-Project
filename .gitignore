@@ -1,0 +1,15 @@
+# Node
+node_modules/
+# Local env files
+.env
+# Uploaded files 
+uploads/
+# Logs
+npm-debug.log*
+.log
+# OS / editor files
+.DS_Store
+.vscode/
+# Dependency directories
+jspm_packages/
+# package-lock.json 

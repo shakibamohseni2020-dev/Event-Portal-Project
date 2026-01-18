@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <img id="placeholder.jpg" style="display: none;" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'><rect width='300' height='200' fill='%23ccc'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%23666'>No Image</text></svg>" alt="No Image Placeholder">
+</head>
+<body>
+
+    <div class="container">
+        <h1>
+            Event Management Portal
+            <button class="button btn-primary" onclick="openModal('create')">
+                + Create New Event
+            </button>
+        </h1>
+        
+        <h2>Scheduled Events</h2>
+        <p id="loadingMessage" style="text-align: center; color: #4b5563; padding: 20px;"></p>
+        <div id="eventsCardGrid" class="card-grid">
+            </div>
+    </div>
+
+    <div id="createModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Create New Event</h2>
+            <form id="createForm" enctype="multipart/form-data">
+                
+                <div class="form-row">
+                    <div class="form-column">
+                        <label for="name" class="form-label">Event Name *</label>
+                        <input type="text" id="name" name="name" class="form-input" required>
+                    </div>
+                    <div class="form-column">
+                        <label for="location" class="form-label">Location *</label>
+                        <input type="text" id="location" name="location" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-column">
+                        <label for="date" class="form-label">Date *</label>
+                        <input type="date" id="date" name="date" class="form-input" required>
+                    </div>
+                    <div class="form-column">
+                        <label for="time" class="form-label">Time *</label>
+                        <input type="time" id="time" name="time" class="form-input" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="description" class="form-label">Description</label>
+                    <textarea id="description" name="description" class="form-textarea" rows="4"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-column">
+                        <label for="attendee_emails" class="form-label">Attendee Emails (Comma Separated)</label>
+                        <textarea id="attendee_emails" name="attendee_emails" class="form-textarea" rows="2" placeholder="email1@example.com, email2@example.com"></textarea>
+                    </div>
+                    <div class="form-column">
+                        <label for="image" class="form-label">Event Image (PNG/JPEG/GIF, max 5MB)</label>
+                        <input type="file" id="image" name="image" class="form-input" accept="image/png, image/jpeg, image/gif">
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="button" class="button btn-cancel" onclick="closeModal('create')">Cancel</button>
+                    <button type="submit" class="button btn-save">Create Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Edit Event <span id="editEventIdDisplay"></span></h2>
+            <form id="editForm" enctype="multipart/form-data">
+                <input type="hidden" id="edit_id" name="id">
+
+                <div class="form-row">
+                    <div class="form-column">
+                        <label for="edit_name" class="form-label">Event Name *</label>
+                        <input type="text" id="edit_name" name="name" class="form-input" required>
+                    </div>
+                    <div class="form-column">
+                        <label for="edit_location" class="form-label">Location *</label>
+                        <input type="text" id="edit_location" name="location" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-column">
+                        <label for="edit_date" class="form-label">Date *</label>
+                        <input type="date" id="edit_date" name="date" class="form-input" required>
+                    </div>
+                    <div class="form-column">
+                        <label for="edit_time" class="form-label">Time *</label>
+                        <input type="time" id="edit_time" name="time" class="form-input" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="edit_description" class="form-label">Description</label>
+                    <textarea id="edit_description" name="description" class="form-textarea" rows="4"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-column">
+                        <label for="edit_attendee_emails" class="form-label">Attendee Emails (Comma Separated)</label>
+                        <textarea id="edit_attendee_emails" name="attendee_emails" class="form-textarea" rows="2" placeholder="email1@example.com, email2@example.com"></textarea>
+                    </div>
+                    <div class="form-column">
+                        <div class="image-box">
+                            <label class="form-label">Current Image Preview:</label>
+                            <img id="currentImagePreview" src="" alt="Current Event Image" class="hidden"> 
+                            <label for="edit_image" class="form-label" style="margin-top: 10px;">Replace Image:</label>
+                            <input type="file" id="edit_image" name="image" class="form-input" accept="image/png, image/jpeg, image/gif">
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="button" class="button btn-cancel" onclick="closeModal('edit')">Cancel</button>
+                    <button type="submit" class="button btn-save">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="client.js"></script> 
+
+</body>
+</html>
